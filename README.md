@@ -10,30 +10,53 @@
 | Автотесты бизнес-логики | [`tests/test_business_logic.py`](tests/test_business_logic.py) |
 | Ответы на задание 3 | [`docs/answers.md`](docs/answers.md) |
 
-## Как запустить (Windows, PowerShell)
+## Как запустить
 
-Нужен Python 3.12 или новее.
+Нужен Python 3.12 или новее ([python.org](https://www.python.org/downloads/), при установке на Windows отметьте «Add python.exe to PATH»). Базу данных, ключи и внешние сервисы настраивать не нужно.
+
+**1. Скачать проект:** зелёная кнопка **Code → Download ZIP** на GitHub и распаковать, или
+
+```
+git clone https://github.com/MavrodiM90/expim-test.git
+```
+
+**2. Запустить:**
+
+- **Windows:** двойной клик по `run.bat`.
+- **macOS / Linux:** в терминале в папке проекта `./run.sh`.
+
+Скрипт сам создаст окружение `.venv`, поставит зависимости (около минуты при первом запуске), запустит сервер и откроет в браузере http://127.0.0.1:8000. Остановить: Ctrl+C или закрыть окно.
+
+<details>
+<summary>То же вручную, без скрипта</summary>
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Откройте http://127.0.0.1:8000. При первом запуске создаётся `data/expim.sqlite3` с данными задания: поступления из «учётной системы» (`data/purchases.json`), продажи и расходы через коннекторы из имитации API (`mock_api/ozon.json`, `mock_api/wb.json`).
+На macOS и Linux: `python3` вместо `py` и `.venv/bin/python` вместо `.venv\Scripts\python`.
+</details>
+
+При первом запуске создаётся база `data/expim.sqlite3` с данными задания: поступления из «учётной системы» (`data/purchases.json`), продажи и расходы через коннекторы из имитации API (`mock_api/ozon.json`, `mock_api/wb.json`).
+
+**Что попробовать:**
+1. Нажать на карточку «Себестоимость»: справа откроется расчёт, какие партии списаны в каждую продажу.
+2. Нажать «+ Операция» и добавить продажу (например, 08.12, Wildberries, Товар Б, 1 шт. по 1200 ₽): все показатели пересчитаются.
+3. Добавить продажу больше остатка: операция не сохранится, появится причина.
+4. Добавить поступление задним числом (например, 02.12, Товар А, 1 шт. по 900 ₽): себестоимость уже прошедших продаж пересчитается по FIFO.
+5. Вернуть исходные данные: кнопка внизу страницы.
 
 Документация API (Swagger): http://127.0.0.1:8000/docs.
-
-Вернуть исходные данные: кнопка «Вернуть исходные данные» внизу страницы или `py -m app.seed`.
-
-На macOS и Linux вместо `py` используйте `python3`, venv активируется командой `source .venv/bin/activate`.
 
 ## Как прогнать тесты
 
 ```powershell
-py -m pytest -v
+.venv\Scripts\python -m pytest -v
 ```
+
+(на macOS и Linux: `.venv/bin/python -m pytest -v`)
 
 Три теста сверяются с эталоном, посчитанным вручную:
 
@@ -93,6 +116,7 @@ py -m pytest -v
 ## Структура проекта
 
 ```
+run.bat, run.sh  запуск в один клик
 app/
   fifo.py         чистая функция FIFO
   ledger.py       ядро: справочники, ввод операций, пересчёт
