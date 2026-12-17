@@ -1,0 +1,17 @@
+{
+  "_comment": "Справочник: наши товары и их идентификаторы на площадках. В реальной системе ведётся в учётной системе компании.",
+  "marketplaces": [
+    {"code": "ozon", "name": "Ozon"},
+    {"code": "wb", "name": "Wildberries"}
+  ],
+  "products": [
+    {"sku": "SKU-A", "name": "Товар А"},
+    {"sku": "SKU-B", "name": "Товар Б"}
+  ],
+  "offers": [
+    {"sku": "SKU-A", "marketplace": "ozon", "external_sku": "OZ-A-001"},
+    {"sku": "SKU-B", "marketplace": "ozon", "external_sku": "OZ-B-001"},
+    {"sku": "SKU-A", "marketplace": "wb", "external_sku": "2001"},
+    {"sku": "SKU-B", "marketplace": "wb", "external_sku": "2002"}
+  ]
+}

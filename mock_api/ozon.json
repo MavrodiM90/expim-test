@@ -1,0 +1,35 @@
+{
+  "_comment": "Имитация ответов Ozon Seller API (упрощённая структура в духе /v3/posting/fbo/list и /v3/finance/transaction/list). Данные из тестового задания.",
+  "postings": {
+    "result": [
+      {
+        "posting_number": "71234567-0001-1",
+        "status": "delivered",
+        "in_process_at": "2026-12-05T09:14:00Z",
+        "products": [
+          {"offer_id": "OZ-A-001", "name": "Товар А", "quantity": 2, "price": "1500.00", "currency_code": "RUB"}
+        ]
+      },
+      {
+        "posting_number": "71234567-0002-1",
+        "status": "delivered",
+        "in_process_at": "2026-12-07T11:02:00Z",
+        "products": [
+          {"offer_id": "OZ-B-001", "name": "Товар Б", "quantity": 2, "price": "1200.00", "currency_code": "RUB"}
+        ]
+      }
+    ]
+  },
+  "transactions": {
+    "result": {
+      "operations": [
+        {"operation_id": 90001, "operation_date": "2026-12-05", "operation_type": "SaleCommission", "posting_number": "71234567-0001-1", "offer_id": "OZ-A-001", "amount": -300.0},
+        {"operation_id": 90002, "operation_date": "2026-12-05", "operation_type": "MarketplaceServiceItemDirectFlowLogistic", "posting_number": "71234567-0001-1", "offer_id": "OZ-A-001", "amount": -100.0},
+        {"operation_id": 90003, "operation_date": "2026-12-05", "operation_type": "OperationPromotion", "posting_number": "71234567-0001-1", "offer_id": "OZ-A-001", "amount": -150.0},
+        {"operation_id": 90004, "operation_date": "2026-12-07", "operation_type": "SaleCommission", "posting_number": "71234567-0002-1", "offer_id": "OZ-B-001", "amount": -240.0},
+        {"operation_id": 90005, "operation_date": "2026-12-07", "operation_type": "MarketplaceServiceItemDirectFlowLogistic", "posting_number": "71234567-0002-1", "offer_id": "OZ-B-001", "amount": -120.0},
+        {"operation_id": 90006, "operation_date": "2026-12-07", "operation_type": "OperationPromotion", "posting_number": "71234567-0002-1", "offer_id": "OZ-B-001", "amount": -80.0}
+      ]
+    }
+  }
+}

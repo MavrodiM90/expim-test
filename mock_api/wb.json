@@ -1,0 +1,20 @@
+{
+  "_comment": "Имитация ответов Wildberries API (упрощённая структура в духе отчёта reportDetailByPeriod и выгрузки затрат на рекламу). Данные из тестового задания.",
+  "report_detail": [
+    {
+      "rrd_id": 550001,
+      "srid": "wb-srid-0001",
+      "nm_id": 2001,
+      "sa_name": "SKU-A",
+      "doc_type_name": "Продажа",
+      "quantity": 1,
+      "retail_price_withdisc_rub": 1500.0,
+      "sale_dt": "2026-12-06T13:40:00",
+      "ppvz_sales_commission": 150.0,
+      "delivery_rub": 50.0
+    }
+  ],
+  "adv_costs": [
+    {"adv_id": 7700001, "srid": "wb-srid-0001", "nm_id": 2001, "upd_time": "2026-12-06T23:59:00", "upd_sum": 100.0}
+  ]
+}
